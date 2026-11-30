@@ -1,6 +1,6 @@
 {
   "name": "@pasqal-io/starlight-client-mermaid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "description": "Client-side support for Mermaid diagrams in Starlight",
   "author": "bbecquet",
@@ -15,11 +15,11 @@
     "astro": "^5.1.10"
   },
   "peerDependencies": {
-    "@astrojs/markdown-remark": "^6.0.2",
+    "@astrojs/markdown-remark": "^6.0.2 || ^7.0.0",
     "@astrojs/starlight": ">=0.31"
   },
   "engines": {
-    "node": "^18.17.1 || ^20.3.0 || >=21.0.0"
+    "node": ">=22.12.0"
   },
   "publishConfig": {
     "access": "public"
@@ -32,7 +32,7 @@
   },
   "bugs": "https://github.com/pasqal-io/starlight-client-mermaid/issues",
   "dependencies": {
-    "mermaid": "^11.4.1",
+    "mermaid": "^12.4.0",
     "unist-util-visit": "^5.0.0"
   }
 }

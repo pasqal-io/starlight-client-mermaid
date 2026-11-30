@@ -19,48 +19,47 @@ declare global {
   <!-- We can't use define:vars directly on this script, because it would be inlined
   and async loading of the Mermaid package wouldn't work -->
   <script>
-    async function renderDiagrams(graphs: HTMLCollectionOf<Element>) {
-      const { default: mermaid } = await import("mermaid");
+    const graphs = document.getElementsByClassName(window.__mermaidClassName);
 
-      function render() {
-        const theme =
-          document.documentElement.getAttribute("data-theme") === "dark"
-            ? "dark"
-            : "default";
-
-        mermaid.initialize({ startOnLoad: false, theme });
-
-        for (const graph of graphs) {
-          const content = graph.getAttribute("data-content");
-          if (!content) continue;
-          const id = "mermaid-" + Math.round(Math.random() * 100000);
-          mermaid
-            .render(id, content)
-            .then((result) => {
-              graph.innerHTML = result.svg;
-              graph.setAttribute("data-status", "rendered");
-            })
-            .catch((e) => {
-              graph.innerHTML = e;
-              graph.setAttribute("data-status", "error");
-            });
-        }
+    async function render() {
+      if (graphs.length === 0) {
+        return;
       }
 
-      render();
+      const { default: mermaid } = await import("mermaid");
 
-      const themeObserver = new MutationObserver(render);
-      themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["data-theme"],
-      });
+      const theme =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "dark"
+          : "default";
+
+      mermaid.initialize({ startOnLoad: false, theme });
+
+      for (const graph of graphs) {
+        const content = graph.getAttribute("data-content");
+        if (!content) continue;
+        const id = "mermaid-" + Math.round(Math.random() * 100000);
+        mermaid
+          .render(id, content)
+          .then((result) => {
+            graph.innerHTML = result.svg;
+            graph.setAttribute("data-status", "rendered");
+          })
+          .catch((e) => {
+            graph.innerHTML = e;
+            graph.setAttribute("data-status", "error");
+          });
+      }
     }
 
-    const mermaidGraphs = document.getElementsByClassName(
-      window.__mermaidClassName,
-    );
-    if (mermaidGraphs.length > 0) {
-      renderDiagrams(mermaidGraphs);
-    }
+    render();
+
+    document.addEventListener("astro:after-swap", render);
+
+    const themeObserver = new MutationObserver(render);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
   </script>
 </Default>
